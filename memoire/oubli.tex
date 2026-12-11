@@ -1,0 +1,268 @@
+
+% Fichier : reflection_oubli_memoire/main.tex
+% Article de réflexion scientifique sur la mémoire et l'oubli
+
+\documentclass[12pt,a4paper]{article}
+
+% --------------------------------------------------
+% Encodage et langue
+% --------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+
+% --------------------------------------------------
+% Mise en page
+% --------------------------------------------------
+\usepackage{geometry}
+\geometry{
+	top=1.35cm,
+	bottom=1.35cm,
+	left=1.6cm,
+	right=1.6cm
+}
+
+% --------------------------------------------------
+% Mathématiques et typographie
+% --------------------------------------------------
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{charter}
+\usepackage{csquotes}
+
+\onehalfspacing
+
+% --------------------------------------------------
+% Bibliographie
+% --------------------------------------------------
+\usepackage[
+backend=biber,
+style=authoryear,
+sorting=nyt
+]{biblatex}
+
+\addbibresource{references.bib}
+
+% --------------------------------------------------
+% Liens
+% --------------------------------------------------
+\usepackage[hidelinks]{hyperref}
+
+% --------------------------------------------------
+% Informations de l'article
+% --------------------------------------------------
+\title{
+	\textbf{De la mémoire humaine à la mémoire artificielle}\\[0.3cm]
+	\large Comprendre les mécanismes de l'oubli
+	et les défis de l'apprentissage continu
+}
+
+\author{Abdallah Houmadi SOIRFANE}
+
+\date{Décembre 2026}
+
+% ==================================================
+% DOCUMENT
+% ==================================================
+
+\begin{document}
+	
+	\maketitle
+	
+	% --------------------------------------------------
+	% Résumé
+	% --------------------------------------------------
+	
+	\begin{abstract}
+		
+		La mémoire constitue un élément essentiel des processus
+		d'apprentissage et d'adaptation, aussi bien dans les
+		systèmes biologiques que dans les systèmes artificiels.
+		Cependant, l'acquisition de nouvelles connaissances
+		s'accompagne parfois de la perte, de la transformation
+		ou de la moindre accessibilité des connaissances
+		précédemment acquises. Ce phénomène soulève une
+		interrogation fondamentale : pourquoi oublions-nous
+		et, par extension, pourquoi les systèmes artificiels
+		oublient-ils ce qu'ils ont appris ?
+		
+		Cet article propose une réflexion sur les mécanismes
+		de l'oubli dans la mémoire humaine et dans les réseaux
+		neuronaux artificiels. Il vise à examiner les
+		fondements de ces phénomènes, à identifier leurs
+		éventuels points de rapprochement et à mettre en
+		évidence les limites de leur comparaison. Cette
+		réflexion conduit à interroger les conditions
+		nécessaires à la construction de systèmes capables
+		d'apprendre continuellement tout en préservant
+		les connaissances antérieurement acquises.
+		
+		\medskip
+		\noindent
+		\textbf{Mots-clés :}
+		Mémoire, oubli, apprentissage, réseaux neuronaux,
+		oubli catastrophique, apprentissage continu,
+		stabilité-plasticité.
+		
+	\end{abstract}
+	
+	% --------------------------------------------------
+	% Introduction
+	% --------------------------------------------------
+	
+	
+	\section{Introduction}
+	
+	Pourquoi oublions-nous certaines choses alors que d'autres
+	semblent rester durablement inscrites dans notre mémoire ?
+	Nous faisons chaque jour l'expérience de l'apprentissage,
+	de la mémorisation et de l'oubli. Nous acquérons de nouvelles
+	connaissances, nous accumulons des expériences et nous
+	mobilisons parfois des souvenirs anciens pour comprendre
+	des situations nouvelles. Pourtant, tout ce que nous
+	apprenons ne demeure pas nécessairement accessible.
+	Certaines informations sont conservées pendant de longues
+	périodes, tandis que d'autres deviennent progressivement
+	difficiles à retrouver, se transforment ou semblent
+	disparaître. Mais pourquoi cela se produit-il ?
+	L'oubli est-il simplement une défaillance de la mémoire,
+	ou participe-t-il, d'une manière ou d'une autre, à son
+	fonctionnement ?\\[0.1cm]
+	
+	Cette interrogation prend une dimension particulière
+	lorsque nous nous intéressons aux systèmes d'apprentissage
+	artificiel. À mesure que les réseaux neuronaux profonds
+	sont capables d'apprendre à partir de quantités importantes
+	de données, une difficulté apparaît : apprendre de nouvelles
+	choses ne garantit pas la conservation de celles qui ont
+	été apprises auparavant. Lorsqu'un réseau neuronal est
+	entraîné successivement sur plusieurs tâches, les
+	modifications apportées à ses paramètres pour acquérir de
+	nouvelles connaissances peuvent altérer les représentations
+	précédemment apprises. Les performances sur les tâches
+	antérieures peuvent alors se dégrader. Ce phénomène,
+	connu sous le nom d'\textit{oubli catastrophique}
+	(\textit{catastrophic forgetting}), constitue l'une des
+	difficultés majeures de l'apprentissage continu.\\[0.1cm]
+	
+	Mais une question se pose alors : pourquoi considérons-nous
+	l'oubli comme un phénomène à combattre dans les machines ?
+	Dans le cas des systèmes artificiels, la perte de
+	connaissances antérieures est généralement considérée comme
+	une limite, puisqu'elle compromet leur capacité à apprendre
+	successivement sans devoir reprendre entièrement les
+	apprentissages précédents. Pourtant, l'observation de la
+	mémoire humaine invite à ne pas réduire l'oubli à une simple
+	perte. Si l'être humain ne conserve pas de manière
+	permanente l'ensemble des informations auxquelles il est
+	exposé, faut-il nécessairement considérer cette propriété
+	comme une faiblesse ? Et si l'oubli participait également
+	à l'organisation, à la sélection ou à l'adaptation des
+	connaissances ?\\[0.1cm]
+	
+	Ces questions conduisent à dépasser la seule recherche
+	de mécanismes capables de préserver les connaissances
+	antérieures. Elles invitent à examiner plus largement
+	la relation entre mémoire, apprentissage et oubli. Il
+	devient alors nécessaire de comprendre les mécanismes
+	par lesquels la mémoire biologique conserve, transforme
+	ou rend moins accessibles certaines informations, avant
+	d'interroger les phénomènes comparables observés dans
+	les systèmes artificiels. Une telle comparaison ne suppose
+	pas que les deux formes de mémoire reposent sur les mêmes
+	mécanismes. Elle permet plutôt de faire émerger des
+	questions communes, tout en tenant compte de leurs
+	différences fondamentales.\\[0.1cm]
+	
+	L'objectif de cette réflexion est ainsi d'examiner
+	pourquoi l'oubli apparaît dans les processus d'apprentissage,
+	aussi bien biologiques qu'artificiels, et de comprendre
+	ce que cette comparaison peut apporter à l'étude de
+	l'apprentissage continu. Il ne s'agit pas de transposer
+	directement les mécanismes de la mémoire humaine aux
+	architectures neuronales, ni de considérer toute perte
+	de connaissances comme nécessaire ou bénéfique. Il
+	s'agit plutôt de questionner la place de l'oubli dans
+	les systèmes apprenants et de réfléchir aux conditions
+	dans lesquelles l'acquisition de nouvelles connaissances
+	peut s'articuler avec la préservation, la transformation
+	et, éventuellement, la sélection des connaissances
+	antérieures.\\[0.1cm]
+	
+	
+	% --------------------------------------------------
+	% Fondements de la mémoire humaine
+	% --------------------------------------------------
+	
+	\section{Fondements de la mémoire et de l'oubli humain}
+	
+	% À développer :
+	% Acquisition, consolidation, stockage et récupération.
+	% Théories de l'oubli et rôle de l'interférence.
+	% Fonction adaptative éventuelle de l'oubli.
+	
+	% --------------------------------------------------
+	% Oubli dans les systèmes artificiels
+	% --------------------------------------------------
+	
+	\section{L'oubli dans les systèmes d'apprentissage artificiel}
+	
+	% À développer :
+	% Apprentissage séquentiel.
+	% Interférence entre tâches.
+	% Catastrophic Forgetting.
+	% Modification des représentations et des paramètres.
+	
+	% --------------------------------------------------
+	% Comparaison biologique et artificielle
+	% --------------------------------------------------
+	
+	\section{De la mémoire biologique à la mémoire artificielle :
+		rapprochements et limites}
+	
+	% À développer :
+	% Points de rapprochement conceptuels.
+	% Différences entre mécanismes biologiques et artificiels.
+	% Limites de l'analogie entre les deux types de mémoire.
+	
+	% --------------------------------------------------
+	% Apprentissage continu
+	% --------------------------------------------------
+	
+	\section{Apprentissage continu : stabilité, plasticité
+		et conservation des connaissances}
+	
+	% À développer :
+	% Dilemme stabilité-plasticité.
+	% EWC, Experience Replay et distillation.
+	% Représentations latentes et architectures JEPA.
+	% Limites des approches existantes.
+	
+	% --------------------------------------------------
+	% Discussion
+	% --------------------------------------------------
+	
+	\section{Discussion et perspectives de recherche}
+	
+	% À développer :
+	% Questions ouvertes.
+	% Hypothèses et pistes de recherche.
+	% Mesure de la stabilité des représentations.
+	% Perspectives théoriques et expérimentales.
+	
+	% --------------------------------------------------
+	% Conclusion
+	% --------------------------------------------------
+	
+	\section{Conclusion}
+	
+	% À rédiger après le développement des sections précédentes.
+	
+	% --------------------------------------------------
+	% Bibliographie
+	% --------------------------------------------------
+	
+	\printbibliography
+	
+\end{document}
