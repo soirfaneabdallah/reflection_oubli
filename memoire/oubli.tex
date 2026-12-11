@@ -1,7 +1,3 @@
-
-% Fichier : reflection_oubli_memoire/main.tex
-% Article de réflexion scientifique sur la mémoire et l'oubli
-
 \documentclass[12pt,a4paper]{article}
 
 % --------------------------------------------------
@@ -36,13 +32,17 @@
 % --------------------------------------------------
 % Bibliographie
 % --------------------------------------------------
-\usepackage[
-backend=biber,
-style=authoryear,
-sorting=nyt
-]{biblatex}
+\usepackage{xcolor}
+\usepackage[superscript]{cite}
+\makeatletter
+% Patch natbib pour que \cite affiche les numéros en exposant
+\patchcmd{\@citex}
+{\@cite}
+{\textsuperscript{\@cite}}
+{}{}
 
-\addbibresource{references.bib}
+% Changer la couleur (ex : bleu foncé)
+\renewcommand\citeform[1]{\textcolor{blue}{[#1]}}
 
 % --------------------------------------------------
 % Liens
@@ -61,6 +61,7 @@ sorting=nyt
 \author{Abdallah Houmadi SOIRFANE}
 
 \date{Décembre 2026}
+
 
 % ==================================================
 % DOCUMENT
@@ -196,6 +197,129 @@ sorting=nyt
 	% --------------------------------------------------
 	
 	\section{Fondements de la mémoire et de l'oubli humain}
+	Pour mieux comprendre les mécanismes de l'oubli dans les réseaux de neurones artificiels, cherchons d'abord à comprendre ce qui se produit dans le cerveau biologique. Comment les neurones acquièrent-ils et conservent-ils les informations ? Et surtout, quels mécanismes interviennent lorsque ces informations deviennent progressivement difficiles à retrouver ou semblent disparaître ?
+	
+	\subsection{Fondements de la mémoire}
+	
+	De manière générale, on distingue plusieurs formes de mémoire
+	qui interviennent dans les processus d'apprentissage et de
+	rappel. Parmi les distinctions les plus courantes figure
+	celle entre la mémoire à court terme et la mémoire à long
+	terme. Cette distinction repose principalement sur la durée
+	pendant laquelle une information peut être maintenue et sur
+	les processus qui permettent de la conserver. Mais une
+	question assez naturelle se pose alors : qu'est-ce qui
+	différencie réellement ces deux formes de mémoire ?
+	Existe-t-il deux régions distinctes du cerveau chargées
+	d'exercer ces fonctions ? Ou s'agit-il plutôt de différents
+	processus qui mobilisent plusieurs régions cérébrales ?\\[0.1cm]
+	
+	La mémoire à court terme désigne généralement la capacité
+	à maintenir temporairement une quantité limitée
+	d'informations disponibles à l'esprit. Elle intervient,
+	par exemple, lorsqu'une personne retient un numéro de
+	téléphone le temps de le composer ou lorsqu'elle conserve
+	une phrase en mémoire pendant qu'elle en comprend le sens.
+	Cette forme de mémoire permet donc de maintenir certaines
+	informations accessibles pendant une durée relativement
+	courte, sans nécessairement les conserver durablement
+	\cite{cowan2008}.\\[0.1cm]
+	
+	Il convient toutefois de distinguer la mémoire à court
+	terme de la mémoire de travail. Bien que ces deux notions
+	soient étroitement liées, elles ne désignent pas exactement
+	la même fonction. La mémoire à court terme renvoie
+	principalement au maintien temporaire des informations,
+	tandis que la mémoire de travail implique également leur
+	manipulation et leur utilisation dans la réalisation
+	d'une tâche. Par exemple, effectuer mentalement une
+	opération mathématique nécessite non seulement de retenir
+	plusieurs nombres, mais aussi de les transformer et de
+	les combiner. Le modèle proposé par Baddeley décrit
+	notamment la mémoire de travail comme un système composé
+	de plusieurs éléments, dont un administrateur central,
+	une boucle phonologique, un calepin visuo-spatial et un
+	tampon épisodique \cite{baddeley2012}.\\[0.1cm]
+	
+	La mémoire à long terme, quant à elle, permet de conserver
+	des informations sur des périodes beaucoup plus longues,
+	allant de plusieurs heures à plusieurs années, voire
+	durant toute une vie. Elle intervient notamment dans
+	le rappel d'événements vécus, la reconnaissance de
+	personnes, l'acquisition de connaissances générales ou
+	encore l'apprentissage de compétences. Contrairement à
+	une représentation simplifiée qui pourrait laisser
+	penser qu'elle constitue un système unique, la mémoire
+	à long terme comprend plusieurs formes de mémoire qui
+	ne reposent pas entièrement sur les mêmes mécanismes
+	cérébraux \cite{squire2004,squirezola1996}.\\[0.1cm]
+	
+	Une distinction importante est notamment établie entre
+	la mémoire déclarative et la mémoire non déclarative.
+	La première concerne les informations que nous pouvons
+	rappeler consciemment et exprimer sous forme de faits
+	ou d'événements. Elle comprend notamment la mémoire
+	épisodique, qui concerne les expériences personnelles
+	situées dans un contexte particulier, et la mémoire
+	sémantique, qui concerne les connaissances générales
+	sur le monde. La mémoire non déclarative, en revanche,
+	se manifeste sans nécessiter nécessairement un rappel
+	conscient de l'expérience à l'origine de l'apprentissage.
+	Elle intervient notamment dans l'acquisition des
+	habitudes, des automatismes et des compétences motrices.
+	Apprendre à faire du vélo constitue, par exemple, une
+	illustration de cette forme de mémoire : avec la pratique,
+	certains gestes deviennent progressivement maîtrisés
+	sans que leur exécution exige de se rappeler consciemment
+	chaque étape de l'apprentissage \cite{squirezola1996,
+		squire2015}.\\[0.1cm]
+	
+	Revenons maintenant à notre question initiale : existe-t-il
+	deux parties distinctes du cerveau responsables de la
+	mémoire à court terme et de la mémoire à long terme ?
+	Les connaissances actuelles en neurosciences ne permettent
+	pas de réduire le fonctionnement de la mémoire à une
+	séparation aussi simple. Différentes régions cérébrales
+	participent aux processus de mémorisation, mais leur
+	contribution dépend notamment de la nature de l'information
+	et du type de mémoire sollicité.\\[0.1cm]
+	
+	L'hippocampe, situé dans le lobe temporal médian, joue
+	notamment un rôle essentiel dans la formation de nouveaux
+	souvenirs déclaratifs et dans les processus de consolidation
+	de la mémoire. Cependant, il ne constitue pas à lui seul
+	l'emplacement où seraient stockées toutes les informations
+	à long terme. La conservation durable des souvenirs fait
+	intervenir des réseaux distribués, notamment dans différentes
+	régions du cortex cérébral. D'autres structures interviennent
+	également dans des formes particulières d'apprentissage :
+	l'amygdale participe notamment à certains apprentissages
+	émotionnels, le striatum intervient dans l'apprentissage
+	des habitudes et des procédures, tandis que le cervelet
+	contribue à certains apprentissages moteurs
+	\cite{squire2004,squire2015}.\\[0.1cm]
+	
+	Il apparaît ainsi que la mémoire humaine ne peut être
+	considérée comme un simple espace dans lequel les
+	informations seraient déposées puis conservées. Elle
+	correspond plutôt à un ensemble de systèmes et de
+	processus qui interagissent, mobilisant différentes
+	structures cérébrales selon les situations. La distinction
+	entre mémoire à court terme et mémoire à long terme reste
+	donc utile pour comprendre certaines fonctions, mais elle
+	ne suffit pas à décrire toute la complexité de la mémoire
+	biologique.\\[0.1cm]
+	
+	Cette première distinction nous permet de poser une
+	question supplémentaire : si le cerveau est capable de
+	maintenir temporairement certaines informations et d'en
+	conserver d'autres pendant de longues périodes, comment
+	s'effectue le passage entre ces différentes formes de
+	mémoire ? Et surtout, qu'est-ce qui détermine qu'une
+	information sera consolidée, transformée ou progressivement
+	oubliée ? C'est en examinant ces mécanismes que nous
+	pourrons commencer à comprendre la place de l'oubli dans
+	le fonctionnement de la mémoire humaine.
 	
 	% À développer :
 	% Acquisition, consolidation, stockage et récupération.
@@ -263,6 +387,11 @@ sorting=nyt
 	% Bibliographie
 	% --------------------------------------------------
 	
-	\printbibliography
+	\addcontentsline{toc}{chapter}{Bibliographie}
+
+	
+	% ou plain, unsrt, alpha...
+	\bibliography{references}
+	\bibliographystyle{unsrt}
 	
 \end{document}
